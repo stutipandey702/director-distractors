@@ -1,0 +1,17 @@
+universe = container
+log = /dev/null
+output = /dev/null
+error = temp.err 
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = results
+container_image = docker://brahmasp1/director:latest6
+transfer_input_files = .git, .gitignore, embodied, dataset
+requirements = (OpSysMajorVer > 7)
++WantGPULab = true
++GPUJobLength = "short"
+request_gpus = 1
+request_cpus = 1
+request_memory = 50GB
+request_disk = 50GB
+queue

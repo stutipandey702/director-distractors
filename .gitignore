@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info
+dist
+MUJOCO_LOG.TXT
+*.DS_Store
+
+# Condor job files
+/*.err
+/*.log
+/*.out
+/*.zip
+/results_*/
+dataset/juggling/*.mp4

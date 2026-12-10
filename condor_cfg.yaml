@@ -1,0 +1,46 @@
+hrl:
+  common: {} # common setup to all algorithms
+  algorithms:
+    director: {}
+
+# Short run to check live wandb logging from a condor job (~20k steps).
+wandb_test:
+  common:
+    train.steps: 2e4
+    train.train_fill: 1e3
+    train.eval_fill: 1e3
+    train.log_every: 1e3
+    train.eval_every: 5e3
+    train.latent_every: 5e3
+  algorithms:
+    director: {}
+
+# Ablation: reconstruction no longer shapes the representation s_t.
+# grad_heads excludes the decoder, so its loss reaches the decoder only (through
+# stop_gradient(s_t))
+norecon:
+  common:
+    grad_heads: reward,cont
+  algorithms:
+    director: {}
+
+# Inverse dynamics model in place of reconstruction (ACRO-style multi-step IDM).
+# As in norecon, the decoder only views stop_gradient(s_t)
+idm:
+  common:
+    grad_heads: reward,cont
+    idm.use: True
+  algorithms:
+    director: {}
+
+# IDM on the posterior states, g(a_t | phi(s_t), phi(s_{t+k})): its gradients train the RSSM
+# directly, like the reward head, so the feature-prediction head is off
+idms:
+  common:
+    grad_heads: reward,cont
+    idm.use: True
+    idm.input: state
+    idm.feat: False
+  algorithms:
+    director: {}
+
